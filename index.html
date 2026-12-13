@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATIF DIGITAL LAB | Digital Marketing & Website Solutions</title>
+<!-- Fonts: Roboto for Headings, Open Sans for Body -->
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0C10;            
+    --bg-2: #1F2833;          
+    --card: #151A22;          
+    --card-hover: #1A212B;    
+    
+    --accent: #45A29E;        /* Muted Teal */
+    --accent-2: #66FCF1;      /* Bright Cyan */
+    
+    --text: #FFFFFF;          
+    --muted: #C5C6C7;         
+    --border: rgba(255,255,255,0.1);
+  }
+  
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: 'Open Sans', sans-serif; /* Body Font */
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+
+  /* Headings Fonts */
+  h1, h2, h3, h4, h5 { 
+    font-family: 'Roboto', sans-serif; /* Heading Font */
+  }
+
+  /* ============ HEADER & NAVIGATION ============ */
+  header{
+    position:fixed;top:0;left:0;width:100%;z-index:999;
+    background:rgba(11,12,16,0.9);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-wrap{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 24px;max-width:1200px;margin:0 auto;
+  }
+  .logo{
+    font-family: 'Roboto', sans-serif;
+    font-size:1.3rem;font-weight:900;letter-spacing:.5px;
+    display:flex;align-items:center;gap:10px;z-index:1001;
+  }
+  .logo-badge{
+    width:36px;height:36px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;font-size:.85rem;color:#000;font-weight:900;
+  }
+  .logo span{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  
+  /* Desktop Nav */
+  .desktop-nav ul{display:flex;gap:30px;align-items:center;}
+  .desktop-nav a{font-size:.95rem;font-weight:600;color:var(--muted);transition:color .25s;}
+  .desktop-nav a:hover{color:var(--accent-2);}
+  
+  /* Dropdown */
+  .dropdown{position:relative;}
+  .dropdown > a{display:flex;align-items:center;gap:4px;}
+  .dropdown > a::after{content:"▼";font-size:0.6rem;margin-top:2px;}
+  .dropdown-menu{
+    position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(10px);
+    background:var(--card);border:1px solid var(--border);border-radius:12px;
+    width:260px;padding:12px 0;opacity:0;visibility:hidden;transition:all 0.3s ease;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  }
+  .dropdown:hover .dropdown-menu{
+    opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);
+  }
+  .dropdown-menu li a{
+    display:block;padding:10px 20px;font-size:0.9rem;transition:background 0.2s, color 0.2s;
+  }
+  .dropdown-menu li a:hover{
+    background:rgba(102,252,241,0.05);color:var(--accent-2);padding-left:24px;
+  }
+
+  /* Buttons */
+  .btn{
+    display:inline-block;padding:12px 26px;border-radius:50px;
+    font-family: 'Roboto', sans-serif;
+    font-weight:700;font-size:.95rem;transition:all .3s ease;cursor:pointer;border:none;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#000;
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(102,252,241,.3);}
+  .btn-outline{background:transparent;color:var(--text);border:1px solid var(--border);}
+  .btn-outline:hover{border-color:var(--accent-2);color:var(--accent-2);}
+  
+  /* Mobile Menu Toggle */
+  .menu-btn{
+    display:none;background:none;border:none;color:var(--text);font-size:1.8rem;
+    cursor:pointer;z-index:1001;
+  }
+  
+  /* Mobile Nav Overlay */
+  .mobile-nav{
+    position:fixed;top:0;left:0;width:100%;height:100vh;
+    background:var(--bg);z-index:1000;
+    display:flex;flex-direction:column;padding:100px 24px 40px;
+    transform:translateX(100%);transition:transform 0.4s ease;
+    overflow-y:auto;
+  }
+  .mobile-nav.active{transform:translateX(0);}
+  .mobile-nav ul{display:flex;flex-direction:column;gap:10px;}
+  .mobile-nav > ul > li > a{
+    font-size:1.2rem;font-weight:600;display:block;padding:12px 0;
+    border-bottom:1px solid var(--border);
+  }
+  
+  /* Mobile Dropdown */
+  .mobile-dropdown-btn{
+    display:flex;justify-content:space-between;align-items:center;width:100%;
+    background:none;border:none;color:var(--text);font-size:1.2rem;font-weight:600;
+    padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer;
+    font-family: 'Roboto', sans-serif;
+  }
+  .mobile-submenu{
+    display:none; /* By default closed */
+    flex-direction:column;padding-left:16px;margin-top:8px;gap:8px;
+  }
+  .mobile-submenu.active{display:flex;} /* Opens on click */
+  .mobile-submenu a{font-size:0.95rem;color:var(--muted);padding:6px 0;display:block;}
+  .mobile-nav .btn{margin-top:24px;text-align:center;}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;padding:170px 24px 100px;text-align:center;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;top:-100px;left:50%;transform:translateX(-50%);
+    width:800px;height:800px;border-radius:50%;
+    background:radial-gradient(circle,rgba(102,252,241,.12) 0%,rgba(69,162,158,.05) 40%,transparent 70%);
+    z-index:0;
+  }
+  .hero-content{position:relative;z-index:2;max-width:900px;margin:0 auto;}
+  .hero-tag{
+    display:inline-block;padding:8px 18px;border-radius:50px;
+    background:rgba(102,252,241,.08);border:1px solid rgba(102,252,241,.25);
+    color:var(--accent-2);font-size:.85rem;font-weight:600;letter-spacing:.4px;margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(2.3rem,5.5vw,4.2rem);font-weight:900;line-height:1.08;
+    letter-spacing:-1px;margin-bottom:24px;
+  }
+  .hero h1 span{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{font-size:1.15rem;color:var(--muted);max-width:720px;margin:0 auto 38px;}
+  .hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .hero-stats{
+    display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-top:70px;
+    padding-top:40px;border-top:1px solid var(--border);
+  }
+  .hero-stats div strong{display:block;font-size:2rem;font-weight:900;color:var(--accent-2);}
+  .hero-stats div span{font-size:.9rem;color:var(--muted);}
+
+  /* ============ SECTIONS COMMON ============ */
+  section{padding:90px 0;position:relative;}
+  .section-head{text-align:center;max-width:760px;margin:0 auto 60px;}
+  .section-head .kicker{
+    color:var(--accent-2);font-weight:700;font-size:.85rem;letter-spacing:2px;
+    text-transform:uppercase;margin-bottom:14px;display:block;
+  }
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:700;letter-spacing:-.5px;margin-bottom:16px;}
+  .section-head p{color:var(--muted);font-size:1.05rem;}
+
+  /* ============ HOW IT WORKS ============ */
+  .how-section {background-color: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);}
+  .how-grid {display: grid;grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));gap:40px;}
+  .how-step h4 {color: var(--accent-2);font-size: 1.15rem;font-weight: 700;margin-bottom: 12px;}
+  .how-step p {color: var(--muted);font-size: 0.95rem;line-height: 1.6;}
+
+  /* ============ CHALLENGES SECTION (Replaced X-Section) ============ */
+  .challenges-section{background-color: var(--bg);}
+  .challenges-badge {
+    display: inline-block;background: rgba(102,252,241,0.1);color: var(--accent-2);
+    font-size: 0.8rem;font-weight: 700;letter-spacing: 1px;padding: 6px 14px;border-radius: 6px;
+    margin-bottom: 20px;text-transform: uppercase;border: 1px solid rgba(102,252,241,0.2);
+  }
+  .challenges-section h2 {
+    font-size: clamp(2rem, 4vw, 3rem);font-weight: 900;letter-spacing: -1px;
+    margin-bottom: 16px;color: var(--text);display: flex;align-items: center;gap: 8px;
+  }
+  .challenges-section > .container > p {color: var(--muted);font-size: 1.1rem;margin-bottom: 40px;max-width: 700px;}
+  .challenges-grid {display: grid;grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));gap: 24px;}
+  .challenge-card {
+    background: var(--card);border: 1px solid var(--border);
+    border-radius: 16px;padding: 32px;transition: all 0.3s ease;
+  }
+  .challenge-card:hover {transform: translateY(-5px);border-color: rgba(102,252,241,0.3);box-shadow: 0 10px 30px rgba(0,0,0,0.5);}
+  .challenge-icon {
+    width: 48px;height: 48px;background: rgba(255,255,255,0.05);border-radius: 12px;
+    display: grid;place-items: center;color: var(--accent-2);font-size: 1.3rem;margin-bottom: 20px;
+  }
+  .challenge-card h3 {font-size: 1.25rem;font-weight: 700;margin-bottom: 12px;color: var(--text);line-height: 1.4;}
+  .challenge-card p {color: var(--muted);font-size: 0.95rem;margin-bottom: 20px;}
+  .challenge-link {
+    display: inline-block;color: var(--accent-2);font-weight: 600;font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  .challenge-link:hover {color: var(--accent);}
+
+  /* ============ SERVICES GRID ============ */
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:26px;}
+  .service-card{
+    background:var(--card);border:1px solid var(--border);border-radius:22px;
+    padding:32px 28px;transition:all .4s ease;position:relative;overflow:hidden;
+  }
+  .service-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    transform:scaleX(0);transform-origin:left;transition:transform .4s ease;
+  }
+  .service-card:hover{transform:translateY(-8px);background:var(--card-hover);
+    border-color:rgba(102,252,241,.35);box-shadow:0 24px 50px rgba(0,0,0,.5);}
+  .service-card:hover::before{transform:scaleX(1);}
+  .service-num{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+    background:rgba(102,252,241,.1);color:var(--accent-2);font-weight:900;font-size:1.05rem;
+    margin-bottom:18px;border:1px solid rgba(102,252,241,.2);
+  }
+  .service-card h3{font-size:1.25rem;font-weight:700;margin-bottom:12px;letter-spacing:-.3px;}
+  .service-card > p{color:var(--muted);font-size:.95rem;margin-bottom:18px;}
+  .service-list{display:flex;flex-wrap:wrap;gap:8px;}
+  .service-list li{
+    font-size:.8rem;padding:6px 12px;border-radius:50px;
+    background:rgba(255,255,255,.04);border:1px solid var(--border);
+    color:var(--muted);transition:all .25s;
+  }
+  .service-card:hover .service-list li{border-color:rgba(102,252,241,.25);color:var(--text);}
+
+  /* ============ ABOUT US ============ */
+  .about-section {background-color: var(--bg-2);border-top: 1px solid var(--border);border-bottom: 1px solid var(--border);}
+  .about-content {display: grid;grid-template-columns: 1fr 1fr;gap: 60px;align-items: center;}
+  .about-text h2 {font-size: 2.5rem;font-weight: 700;margin-bottom: 20px;}
+  .about-text p {color: var(--muted);font-size: 1.05rem;margin-bottom: 24px;}
+  .about-features {display: flex; flex-direction: column; gap: 16px;}
+  .about-feature {display: flex; align-items: center; gap: 12px;}
+  .about-feature span {
+    width: 24px;height: 24px;border-radius: 50%;background: rgba(102,252,241,0.1);
+    color: var(--accent-2);display: grid;place-items: center;font-size: 0.8rem;font-weight: bold;
+  }
+  .about-feature p {color: var(--text);font-weight: 500;margin: 0;}
+  .about-img {
+    background: var(--card);border: 1px solid var(--border);border-radius: 24px;height: 400px;
+    display: flex;flex-direction: column;align-items: center;justify-content: center;text-align: center;
+    padding: 40px;position: relative;overflow: hidden;
+  }
+  .about-img h3 {font-size: 2rem;color: var(--accent-2);font-weight: 900;margin-bottom: 12px;}
+  .about-img p {color: var(--muted);max-width: 300px;}
+
+  /* ============ CONTACT US ============ */
+  .contact-section {background-color: var(--bg);}
+  .contact-grid {display: grid;grid-template-columns: 1fr 1fr;gap: 60px;}
+  .contact-info h2 {font-size: 2.5rem;font-weight: 700;margin-bottom: 16px;}
+  .contact-info p {color: var(--muted);margin-bottom: 40px;font-size: 1.05rem;}
+  .contact-item {display: flex;align-items: center;gap: 16px;margin-bottom: 24px;}
+  .contact-icon {
+    width: 50px;height: 50px;border-radius: 12px;background: var(--card);
+    display: grid;place-items: center;font-size: 1.2rem;border: 1px solid var(--border);
+  }
+  .contact-item h4 {font-size: 1.05rem;font-weight: 700;margin-bottom: 4px;}
+  .contact-item p {margin: 0;font-size: 0.95rem;color:var(--muted);}
+  .contact-form {background: var(--card);border: 1px solid var(--border);border-radius: 24px;padding: 40px;}
+  .form-group {margin-bottom: 20px;}
+  .form-group label {display: block;font-size: 0.9rem;font-weight: 600;margin-bottom: 8px;color: var(--text);}
+  .form-group input, .form-group textarea {
+    width: 100%;padding: 14px 16px;border-radius: 10px;border: 1px solid var(--border);
+    background: var(--bg);color: var(--text);font-family: 'Open Sans', sans-serif;font-size: 0.95rem;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus, .form-group textarea:focus {outline: none;border-color: var(--accent-2);}
+  .form-group textarea {resize: vertical;min-height: 120px;}
+
+  /* ============ CLIENT REVIEWS ============ */
+  .reviews-section {background-color: var(--bg-2); border-top: 1px solid var(--border);border-bottom: 1px solid var(--border);}
+  .reviews-section .kicker {
+    background: rgba(102,252,241,0.1);color: var(--accent-2);display: inline-block;padding: 6px 14px;
+    border-radius: 6px;font-size: 0.8rem;font-weight: 700;letter-spacing: 1px;margin-bottom: 20px;
+    border: 1px solid rgba(102,252,241,0.2);
+  }
+  .reviews-section h2 {
+    font-size: clamp(2rem, 4vw, 3rem);font-weight: 900;letter-spacing: -1px;
+    margin-bottom: 12px;color: var(--text);display: flex;align-items: center;gap: 8px;
+  }
+  .reviews-section h2 span {background: var(--accent-2);color: #000;padding: 0 10px;border-radius: 6px;}
+  .reviews-section .sub-text {
+    color: var(--muted);font-size: 1.05rem;margin-bottom: 40px;
+    display: flex;align-items: center;gap: 12px;flex-wrap: wrap;
+  }
+  .reviews-section .sub-text a {color: var(--accent-2);font-weight: 600;text-decoration: underline;}
+  .reviews-grid {display: grid;grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));gap: 24px;}
+  .review-card {
+    background: var(--card);border: 1px solid var(--border);border-radius: 16px;
+    padding: 32px;display: flex;flex-direction: column;justify-content: space-between;transition: all 0.3s ease;
+  }
+  .review-card:hover {transform: translateY(-5px);border-color: rgba(102,252,241,0.3);}
+  .stars {color: #f59e0b;font-size: 1.1rem;letter-spacing: 2px;margin-bottom: 16px;}
+  .review-text {color: var(--text);font-size: 0.95rem;line-height: 1.7;margin-bottom: 24px;font-style: italic;}
+  .review-author {font-weight: 700;font-size: 0.95rem;color: var(--text);margin-bottom: 2px;}
+  .review-source {font-size: 0.85rem;color: var(--muted);}
+
+  /* ============ FAQ ============ */
+  .faq-section {background: var(--bg);}
+  .faq-kicker {
+    background: rgba(102,252,241,0.1);color: var(--accent-2);display: inline-block;padding: 6px 14px;
+    border-radius: 6px;font-size: 0.8rem;font-weight: 700;letter-spacing: 1px;margin-bottom: 20px;
+    border: 1px solid rgba(102,252,241,0.2);
+  }
+  .faq-section h2 {font-size: clamp(2rem, 4vw, 2.7rem);font-weight: 700;letter-spacing: -1px;margin-bottom: 40px;color: var(--text);}
+  .faq-list {display: flex;flex-direction: column;gap: 16px;max-width: 900px;}
+  .faq-item {background: var(--card);border: 1px solid var(--border);border-radius: 12px;overflow: hidden;}
+  .faq-item summary {
+    padding: 20px 24px;font-weight: 700;font-size: 1.05rem;color: var(--text);
+    cursor: pointer;list-style: none;display: flex;justify-content: space-between;align-items: center;transition: background 0.2s;
+    font-family: 'Roboto', sans-serif;
+  }
+  .faq-item summary::-webkit-details-marker {display: none;}
+  .faq-item summary::after {content: "▼";font-size: 0.8rem;color: var(--muted);transition: transform 0.3s;}
+  .faq-item[open] summary::after {transform: rotate(180deg);}
+  .faq-item summary:hover {background: var(--card-hover);}
+  .faq-content {padding: 0 24px 20px;color: var(--muted);font-size: 0.95rem;line-height: 1.7;}
+
+  /* ============ FINAL CTA ============ */
+  .final-cta {background: var(--bg-2);text-align: center;padding: 100px 0;border-top: 1px solid var(--border);}
+  .final-cta h2 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);font-weight: 900;letter-spacing: -1.5px;
+    margin-bottom: 16px;color: var(--text);display: flex;justify-content: center;align-items: center;gap: 10px;
+  }
+  .final-cta h2 span {background: var(--accent-2);color: #000;padding: 0 16px;border-radius: 8px;}
+  .final-cta p {color: var(--muted);font-size: 1.15rem;margin-bottom: 32px;}
+  .final-cta .btn {font-size: 1rem;padding: 16px 36px;margin-bottom: 20px;}
+  .final-cta .trust-badges {
+    display: flex;justify-content: center;gap: 24px;flex-wrap: wrap;font-size: 0.9rem;color: var(--muted);font-weight: 500;
+  }
+  .final-cta .trust-badges span {display: flex;align-items: center;gap: 6px;}
+  .final-cta .trust-badges span::before {content: "✓";color: var(--accent-2);font-weight: 900;}
+
+  /* ============ FOOTER ============ */
+  footer{background:#050608;border-top:1px solid var(--border);padding:70px 0 30px;}
+  .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px;}
+  .footer-brand .logo{margin-bottom:18px;}
+  .footer-brand p{color:var(--muted);font-size:.92rem;max-width:320px;margin-bottom:22px;}
+  .social-links{display:flex;gap:12px;}
+  .social-links a{
+    width:42px;height:42px;border-radius:12px;
+    background:rgba(255,255,255,.04);border:1px solid var(--border);
+    display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--muted);
+    transition:all .3s;
+  }
+  .social-links a:hover{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#000;transform:translateY(-4px);border-color:transparent;
+  }
+  .footer-col h5{font-size:.95rem;font-weight:700;margin-bottom:18px;color:var(--text);}
+  .footer-col ul li{margin-bottom:11px;}
+  .footer-col a{font-size:.9rem;color:var(--muted);transition:color .25s;}
+  .footer-col a:hover{color:var(--accent-2);}
+  .footer-bottom{
+    border-top:1px solid var(--border);padding-top:26px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-size:.85rem;color:var(--muted);
+  }
+
+  /* ============ BACK TO TOP ============ */
+  .back-top{
+    position:fixed;bottom:28px;right:28px;width:46px;height:46px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#000;
+    display:grid;place-items:center;font-size:1.2rem;font-weight:900;cursor:pointer;
+    opacity:0;pointer-events:none;transition:all .3s;z-index:900;border:none;
+  }
+  .back-top.show{opacity:1;pointer-events:auto;}
+  .back-top:hover{transform:translateY(-4px);}
+
+  /* ============ RESPONSIVE ============ */
+  @media(max-width: 992px) {
+    .about-content, .contact-grid {grid-template-columns: 1fr;gap: 40px;}
+    .about-img {height: 300px;}
+    .footer-grid {grid-template-columns: 1fr 1fr;}
+    .desktop-nav, .nav-wrap > .btn {display: none;}
+    .menu-btn {display: block;}
+  }
+  @media(max-width: 768px) {
+    .hero {padding: 140px 20px 70px;}
+    .hero-stats {gap: 36px;}
+    .services-grid {grid-template-columns: 1fr;}
+    .footer-grid {grid-template-columns: 1fr;gap: 34px;}
+    section {padding: 70px 0;}
+    .challenges-grid, .reviews-grid {grid-template-columns: 1fr;}
+    .how-grid {grid-template-columns: 1fr;gap: 30px;}
+    .final-cta h2 {flex-direction: column;gap: 4px;}
+    .contact-form {padding: 28px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER & NAVIGATION ================= -->
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="logo">
+      <span class="logo-badge">AD</span>
+      ATIF DIGITAL <span>LAB</span>
+    </a>
+    
+    <!-- Desktop Nav -->
+    <nav class="desktop-nav">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li class="dropdown">
+          <a href="#services">Services</a>
+          <ul class="dropdown-menu">
+            <li><a href="#services">SEO &amp; Search Marketing</a></li>
+            <li><a href="#services">Website Design</a></li>
+            <li><a href="#services">Social Media Marketing</a></li>
+            <li><a href="#services">Paid Advertising</a></li>
+            <li><a href="#services">Branding &amp; Design</a></li>
+            <li><a href="#services">Content Marketing</a></li>
+            <li><a href="#services">Video Editing</a></li>
+            <li><a href="#services">Email Marketing</a></li>
+            <li><a href="#services">AI Automation</a></li>
+            <li><a href="#services">App Development</a></li>
+            <li><a href="#services">Shopify &amp; E-commerce</a></li>
+            <li><a href="#services">Analytics &amp; CRO</a></li>
+          </ul>
+        </li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <a href="#contact" class="btn btn-primary">Discuss Your Project</a>
+    
+    <!-- Mobile Toggle -->
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </div>
+</header>
+
+<!-- Mobile Navigation Overlay -->
+<div class="mobile-nav" id="mobileNav">
+  <ul>
+    <li><a href="#home" class="nav-link">Home</a></li>
+    <li><a href="#about" class="nav-link">About Us</a></li>
+    <li>
+      <!-- Dropdown Button (Closed by default) -->
+      <button class="mobile-dropdown-btn" id="mobileDropdownBtn">
+        Services <span>▼</span>
+      </button>
+      <!-- Submenu (Opens on click) -->
+      <ul class="mobile-submenu" id="mobileSubmenu">
+        <li><a href="#services" class="nav-link">SEO &amp; Search Marketing</a></li>
+        <li><a href="#services" class="nav-link">Website Design</a></li>
+        <li><a href="#services" class="nav-link">Social Media Marketing</a></li>
+        <li><a href="#services" class="nav-link">Paid Advertising</a></li>
+        <li><a href="#services" class="nav-link">Branding &amp; Design</a></li>
+        <li><a href="#services" class="nav-link">Content Marketing</a></li>
+        <li><a href="#services" class="nav-link">Video Editing</a></li>
+        <li><a href="#services" class="nav-link">Email Marketing</a></li>
+        <li><a href="#services" class="nav-link">AI Automation</a></li>
+        <li><a href="#services" class="nav-link">App Development</a></li>
+        <li><a href="#services" class="nav-link">Shopify &amp; E-commerce</a></li>
+        <li><a href="#services" class="nav-link">Analytics &amp; CRO</a></li>
+      </ul>
+    </li>
+    <li><a href="#contact" class="nav-link">Contact Us</a></li>
+  </ul>
+  <a href="#contact" class="btn btn-primary nav-link">Discuss Your Project</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-tag">Digital Marketing &amp; Website Solutions</span>
+    <h1>Digital Solutions to Help Your <span>Business Grow Online</span></h1>
+    <p class="lead">
+      From website design and SEO to social media marketing, paid advertising, branding,
+      and digital automation, explore solutions designed to strengthen your online presence
+      and support your business goals.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Discuss Your Project</a>
+      <a href="#services" class="btn btn-outline">Explore Services</a>
+    </div>
+
+    <div class="hero-stats">
+      <div><strong>12</strong><span>Digital Services</span></div>
+      <div><strong>100%</strong><span>Business-Focused</span></div>
+      <div><strong>1</strong><span>Dedicated Partner</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="how-section" id="how">
+  <div class="container">
+    <div class="section-head" style="text-align: left; margin: 0 0 50px 0; max-width: 100%;">
+      <span class="kicker">HOW IT WORKS</span>
+      <h2>Our Simple 4-Step Process</h2>
+    </div>
+
+    <div class="how-grid">
+      <div class="how-step">
+        <h4>01 · Free Audit</h4>
+        <p>We review your website, Google presence, social media and competitors.</p>
+      </div>
+      <div class="how-step">
+        <h4>02 · Strategy</h4>
+        <p>You get a clear plan with the few changes that will make the biggest difference.</p>
+      </div>
+      <div class="how-step">
+        <h4>03 · Execution</h4>
+        <p>We design, write and build everything, keeping you updated at every step.</p>
+      </div>
+      <div class="how-step">
+        <h4>04 · Growth</h4>
+        <p>Ongoing improvements and simple reports, so you always know what is working.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHALLENGES SECTION (Previously X-Section) ================= -->
+<section class="challenges-section">
+  <div class="container">
+    <span class="challenges-badge">Sound Familiar?</span>
+    <h2>Common Digital Challenges</h2>
+    <p>The one thing standing between where you are and where you want to be. Usually it is one of these:</p>
+
+    <div class="challenges-grid">
+      <div class="challenge-card">
+        <div class="challenge-icon">🔍</div>
+        <h3>Customers cannot find you on Google</h3>
+        <p>Competitors show up first, so they get the calls and the sales.</p>
+        <a href="#services" class="challenge-link">Fix it with SEO →</a>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-icon">📱</div>
+        <h3>Your website gets visits but no enquiries</h3>
+        <p>People look around and leave without getting in touch.</p>
+        <a href="#services" class="challenge-link">Fix your website →</a>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-icon">🔊</div>
+        <h3>Social media takes time but brings nothing</h3>
+        <p>You post when you can, but it never turns into customers.</p>
+        <a href="#services" class="challenge-link">Fix your social media →</a>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-icon">🖌️</div>
+        <h3>Your brand looks smaller than your business</h3>
+        <p>A dated logo and mixed designs make you look less established.</p>
+        <a href="#services" class="challenge-link">Fix your branding →</a>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-icon">🎯</div>
+        <h3>Ads cost money but do not bring sales</h3>
+        <p>Boosted posts and ads drain your budget with little to show.</p>
+        <a href="#services" class="challenge-link">Fix your ads →</a>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-icon">💬</div>
+        <h3>Leads slip through because follow-up is slow</h3>
+        <p>Enquiries wait too long for a reply and go to someone else.</p>
+        <a href="#services" class="challenge-link">Fix your follow-up →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Our Digital Services</span>
+      <h2>Everything Your Business Needs to Thrive Online</h2>
+      <p>
+        We understand that businesses need more than just a website to build a strong online
+        presence. They need the right combination of digital strategies, creative solutions,
+        and technology. Explore our services and find the solutions that match your business needs.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- 1 -->
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3>SEO &amp; Search Marketing</h3>
+        <p>Improve your website's search visibility and help potential customers discover your business through organic search.</p>
+        <ul class="service-list">
+          <li>Local SEO</li><li>National SEO</li><li>Technical SEO</li><li>On-Page SEO</li>
+          <li>Off-Page SEO</li><li>Keyword Research</li><li>Competitor Analysis</li>
+          <li>Content SEO</li><li>E-commerce SEO</li><li>Google Maps SEO</li>
+          <li>Google Business Profile Optimization</li><li>AI Search Optimization</li>
+        </ul>
+      </div>
+
+      <!-- 2 -->
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3>Website Design &amp; Development</h3>
+        <p>Build a professional online presence with a website designed around your business, services, and customers.</p>
+        <ul class="service-list">
+          <li>Business Website Design</li><li>Local Business Website Design</li>
+          <li>WordPress Website Development</li><li>Landing Page Design</li>
+          <li>Website Redesign</li><li>Responsive Website Design</li>
+          <li>E-commerce Website Development</li><li>Website Maintenance</li>
+          <li>Website Speed Optimization</li><li>Website User Experience Improvements</li>
+        </ul>
+      </div>
+
+      <!-- 3 -->
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3>Social Media Marketing</h3>
+        <p>Build a consistent social media presence and connect with your target audience across relevant platforms.</p>
+        <ul class="service-list">
+          <li>Social Media Strategy</li><li>Social Media Management</li><li>Facebook Marketing</li>
+          <li>Instagram Marketing</li><li>Social Media Content Planning</li>
+          <li>Social Media Post Design</li><li>Reels &amp; Short-Form Content</li>
+          <li>Social Media Page Optimization</li><li>Social Media Performance Reporting</li>
+        </ul>
+      </div>
+
+      <!-- 4 -->
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3>Paid Advertising</h3>
+        <p>Reach relevant audiences through targeted advertising campaigns designed around your business objectives.</p>
+        <ul class="service-list">
+          <li>Google Ads</li><li>Search Advertising</li><li>Display Advertising</li>
+          <li>YouTube Advertising</li><li>Facebook Ads</li><li>Instagram Ads</li>
+          <li>Meta Ads Campaign Management</li><li>Remarketing Campaigns</li>
+          <li>Ad Creative Development</li><li>Campaign Performance Analysis</li>
+        </ul>
+      </div>
+
+      <!-- 5 -->
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <h3>Branding &amp; Graphic Design</h3>
+        <p>Create a consistent visual identity that helps your business communicate professionally.</p>
+        <ul class="service-list">
+          <li>Logo Design</li><li>Brand Identity Design</li><li>Business Branding</li>
+          <li>Social Media Graphics</li><li>Marketing Materials</li><li>Business Cards</li>
+          <li>Banner Design</li><li>Promotional Graphics</li><li>Website Graphics</li>
+        </ul>
+      </div>
+
+      <!-- 6 -->
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <h3>Content Marketing</h3>
+        <p>Create useful and relevant content that communicates your services, answers customer questions, and supports your digital marketing strategy.</p>
+        <ul class="service-list">
+          <li>Website Content Writing</li><li>SEO Blog Writing</li><li>Local SEO Content</li>
+          <li>Service Page Content</li><li>Landing Page Copywriting</li><li>Content Strategy</li>
+          <li>Website Content Optimization</li><li>Content Planning</li>
+        </ul>
+      </div>
+
+      <!-- 7 -->
+      <div class="service-card">
+        <div class="service-num">07</div>
+        <h3>Video Editing &amp; Creative Content</h3>
+        <p>Turn your video footage into engaging content for websites, social media, and digital advertising.</p>
+        <ul class="service-list">
+          <li>Social Media Video Editing</li><li>Reels &amp; Shorts Editing</li>
+          <li>YouTube Video Editing</li><li>Promotional Videos</li>
+          <li>Business Marketing Videos</li><li>Video Ads Editing</li>
+          <li>Captions &amp; Subtitles</li><li>Short-Form Video Content</li>
+        </ul>
+      </div>
+
+      <!-- 8 -->
+      <div class="service-card">
+        <div class="service-num">08</div>
+        <h3>Email Marketing</h3>
+        <p>Build customer relationships and communicate with your audience through planned email campaigns.</p>
+        <ul class="service-list">
+          <li>Email Marketing Strategy</li><li>Email Campaign Creation</li>
+          <li>Newsletter Design</li><li>Promotional Email Campaigns</li>
+          <li>Email Automation</li><li>Customer Follow-Up Emails</li>
+        </ul>
+      </div>
+
+      <!-- 9 -->
+      <div class="service-card">
+        <div class="service-num">09</div>
+        <h3>AI Automation &amp; Business Workflows</h3>
+        <p>Use appropriate automation tools to reduce repetitive tasks and improve business workflows.</p>
+        <ul class="service-list">
+          <li>AI-Powered Customer Support Workflows</li><li>Automated Lead Follow-Ups</li>
+          <li>Email Automation</li><li>CRM Workflow Automation</li>
+          <li>Lead Management Automation</li><li>Business Process Automation</li>
+          <li>AI Chatbot Setup</li>
+        </ul>
+      </div>
+
+      <!-- 10 -->
+      <div class="service-card">
+        <div class="service-num">10</div>
+        <h3>App Development &amp; Custom Solutions</h3>
+        <p>Develop digital tools and applications around specific business requirements.</p>
+        <ul class="service-list">
+          <li>Web Application Development</li><li>Mobile App Development</li>
+          <li>Business Applications</li><li>Booking System Development</li>
+          <li>Customer Portals</li><li>Custom Digital Solutions</li>
+        </ul>
+      </div>
+
+      <!-- 11 -->
+      <div class="service-card">
+        <div class="service-num">11</div>
+        <h3>Shopify &amp; E-commerce Solutions</h3>
+        <p>Build and improve online stores that make it easier for customers to browse products and complete purchases.</p>
+        <ul class="service-list">
+          <li>Shopify Store Development</li><li>Shopify Website Design</li>
+          <li>E-commerce Website Design</li><li>Product Page Optimization</li>
+          <li>Store Customization</li><li>E-commerce SEO</li>
+          <li>Store Performance Improvements</li>
+        </ul>
+      </div>
+
+      <!-- 12 -->
+      <div class="service-card">
+        <div class="service-num">12</div>
+        <h3>Analytics &amp; Conversion Optimization</h3>
+        <p>Understand how visitors interact with your website and identify opportunities to improve the customer journey.</p>
+        <ul class="service-list">
+          <li>Google Analytics 4 Setup</li><li>Google Search Console Setup</li>
+          <li>Website Performance Analysis</li><li>Conversion Tracking</li>
+          <li>Landing Page Optimization</li><li>Conversion Rate Optimization</li>
+          <li>Marketing Performance Reporting</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT US ================= -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-text">
+        <span class="kicker">ABOUT US</span>
+        <h2>Why Work With Atif Digital Lab?</h2>
+        <p>Let's work together to build a stronger digital presence for your business. We provide business-focused digital solutions that actually deliver results.</p>
+        <div class="about-features">
+          <div class="about-feature"><span>✓</span><p>Business-focused digital solutions</p></div>
+          <div class="about-feature"><span>✓</span><p>Clear communication</p></div>
+          <div class="about-feature"><span>✓</span><p>Practical recommendations</p></div>
+          <div class="about-feature"><span>✓</span><p>Customized project planning</p></div>
+          <div class="about-feature"><span>✓</span><p>Focus on user experience</p></div>
+          <div class="about-feature"><span>✓</span><p>Transparent work process</p></div>
+        </div>
+      </div>
+      <div class="about-img">
+        <h3>ATIF DIGITAL LAB</h3>
+        <p>The missing variable for digital growth. A global digital agency for businesses ready to grow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT US ================= -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <span class="kicker">CONTACT US</span>
+        <h2>Let's Discuss Your Project</h2>
+        <p>Not sure which service your business needs? Every business has different challenges and goals. Let's discuss your business and identify the most suitable solutions.</p>
+        
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <h4>Email Us</h4>
+            <p>hello@atifdigitallab.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Call Us</h4>
+            <p>+92 300 1234567</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Location</h4>
+            <p>Global Digital Agency (Remote)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <form action="#" method="POST">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Service Required</label>
+            <input type="text" placeholder="e.g. SEO, Website Design" required>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLIENT REVIEWS ================= -->
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <span class="kicker">CLIENT REVIEWS</span>
+    <h2>What clients <span>say</span></h2>
+    <div class="sub-text">
+      Real reviews from clients on Upwork and Fiverr. <a href="#services">See our work →</a>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Zia delivered a well-edited YouTube video and was communicative throughout the project. He followed instructions, maintained a clear workflow, and submitted the chapters on time. The editing quality was solid, with good pacing and attention to detail."</p>
+        </div>
+        <div>
+          <div class="review-author">Wildlife YouTube channel</div>
+          <div class="review-source">Upwork · 5.0</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div>
+          <div class="stars">★★★★☆</div>
+          <p class="review-text">"He built a professional and fully functional e-commerce website for my watch business. The website looks clean, modern, and works smoothly on both desktop and mobile. He understood my requirements very well, communicated clearly, and completed the work on time."</p>
+        </div>
+        <div>
+          <div class="review-author">Aamir, watch store owner</div>
+          <div class="review-source">Fiverr · Pakistan</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Zia is a very very good freelancer, hardworking and great to work with. I wish you all the best for your future work Zia and look forward to working with you again!"</p>
+        </div>
+        <div>
+          <div class="review-author">Urdu vlog YouTube channel</div>
+          <div class="review-source">Upwork · 5.0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <span class="faq-kicker">FAQ</span>
+    <h2>Frequently asked questions</h2>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>What does a digital marketing agency do?</summary>
+        <div class="faq-content">
+          <p>A digital marketing agency helps businesses grow online by managing their website, SEO, social media, ads, and overall digital strategy. We handle the technical and creative work so you can focus on running your business.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Which services does my business need?</summary>
+        <div class="faq-content">
+          <p>It depends on your goals and current online presence. During our free audit, we'll review your situation and recommend exactly what you need — nothing more, nothing less.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>How much do your services cost?</summary>
+        <div class="faq-content">
+          <p>Every project is different. We offer transparent pricing based on the scope of work. Contact us to discuss your requirements and we'll provide a clear, no-obligation quote.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Do you only work with trades and construction businesses?</summary>
+        <div class="faq-content">
+          <p>No, we work with all types of businesses. While we have experience in trades and construction, our digital marketing strategies apply to any business looking to grow online.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Where is your team based?</summary>
+        <div class="faq-content">
+          <p>We are a global digital agency. Our team works remotely, allowing us to serve clients worldwide. We communicate clearly and keep you updated at every step.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>What does the free marketing audit include?</summary>
+        <div class="faq-content">
+          <p>Our free audit includes a review of your website, Google presence, social media, and competitors. We'll identify your "X" factor and provide a clear plan with actionable recommendations.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final-cta">
+  <div class="container">
+    <h2>Ready to Grow Your <span>Business?</span></h2>
+    <p>Book a free marketing audit and get a clear plan for your business.</p>
+    <a href="#contact" class="btn btn-primary">Get a Free Marketing Audit</a>
+    <div class="trust-badges">
+      <span>100% free</span>
+      <span>No obligation</span>
+      <span>You talk directly to the founder</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-badge">AD</span>
+          ATIF DIGITAL <span>LAB</span>
+        </a>
+        <p>
+          Digital Marketing &amp; Website Solutions. Helping businesses grow online with
+          strategy, design, and technology that actually works.
+        </p>
+        <div class="social-links">
+          <a href="#" title="Facebook">Fb</a>
+          <a href="#" title="Instagram">Ig</a>
+          <a href="#" title="LinkedIn">In</a>
+          <a href="#" title="TikTok">Tk</a>
+          <a href="#" title="YouTube">Yt</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Top Services</h5>
+        <ul>
+          <li><a href="#services">SEO &amp; Search Marketing</a></li>
+          <li><a href="#services">Website Design</a></li>
+          <li><a href="#services">Social Media Marketing</a></li>
+          <li><a href="#services">Paid Advertising</a></li>
+          <li><a href="#services">Branding &amp; Design</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>More Services</h5>
+        <ul>
+          <li><a href="#services">Content Marketing</a></li>
+          <li><a href="#services">Video Editing</a></li>
+          <li><a href="#services">Email Marketing</a></li>
+          <li><a href="#services">AI Automation</a></li>
+          <li><a href="#services">Shopify &amp; E-commerce</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Atif Digital Lab. All rights reserved.</span>
+      <span>Built for growth — Digital Marketing &amp; Website Solutions.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= BACK TO TOP ================= -->
+<button class="back-top" id="backTop">↑</button>
+
+<script>
+  // Back to top
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    backTop.classList.toggle('show', window.scrollY > 500);
+  });
+  backTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  // Mobile Menu Toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  const mobileDropdownBtn = document.getElementById('mobileDropdownBtn');
+  const mobileSubmenu = document.getElementById('mobileSubmenu');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  // Open/Close Mobile Main Menu
+  menuBtn.addEventListener('click', () => {
+    mobileNav.classList.toggle('active');
+    if(mobileNav.classList.contains('active')) {
+      menuBtn.innerHTML = '✕';
+      document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    } else {
+      menuBtn.innerHTML = '☰';
+      document.body.style.overflow = 'auto';
+    }
+  });
+
+  // Toggle Mobile Dropdown (Services) - Starts Closed by Default
+  mobileDropdownBtn.addEventListener('click', () => {
+    mobileSubmenu.classList.toggle('active');
+    // Rotate the arrow
+    mobileDropdownBtn.querySelector('span').style.transform = 
+      mobileSubmenu.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+  });
+
+  // Close menu when clicking any link
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.remove('active');
+      menuBtn.innerHTML = '☰';
+      document.body.style.overflow = 'auto';
+      
+      // Also close dropdown if a service is clicked
+      mobileSubmenu.classList.remove('active');
+      mobileDropdownBtn.querySelector('span').style.transform = 'rotate(0deg)';
+    });
+  });
+</script>
+
+</body>
+</html>
