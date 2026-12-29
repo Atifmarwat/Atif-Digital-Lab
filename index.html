@@ -509,9 +509,25 @@
   .mobile-nav .mobile-submenu{display:none !important}
   .mobile-nav .mobile-submenu.active{display:flex !important}
   .mobile-dropdown-btn span{display:inline-block;transition:transform .3s ease}
+
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--accent-2);color:#06231f;padding:10px 16px;z-index:2000;font-weight:700}
+  .skip-link:focus{left:12px;top:12px}
+  .service-card{scroll-margin-top:110px}
+  .mobile-cta{display:none}
+  @media(max-width:768px){.mobile-cta{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:900;gap:10px}.mobile-cta a{flex:1;text-align:center;padding:14px;border-radius:14px;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#06231f;box-shadow:0 14px 34px rgba(0,0,0,.45)}body{padding-bottom:72px}}
 </style>
+  <link rel="canonical" href="https://atifmarwat.github.io/AU-Digitals/">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="AU Digitals">
+  <meta property="og:url" content="https://atifmarwat.github.io/AU-Digitals/">
+  <meta property="og:site_name" content="AU Digitals">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AU DIGITALS | Digital Marketing & Website Solutions">
+  <meta name="twitter:description" content="SEO, website design, social media marketing, paid advertising, branding and digital automation to help your business grow online.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://atifmarwat.github.io/AU-Digitals/#business", "name": "AU Digitals", "url": "https://atifmarwat.github.io/AU-Digitals/", "email": "atifkhandik25@gmail.com", "description": "Digital marketing and website solutions including SEO, website design, social media marketing, paid advertising, branding and automation.", "areaServed": "Worldwide", "priceRange": "Contact for quote", "knowsAbout": ["SEO", "Website Design", "Social Media Marketing", "Paid Advertising", "Branding", "Content Marketing", "Video Editing", "Email Marketing", "AI Automation", "App Development", "Shopify", "Analytics"]}, {"@type": "WebSite", "@id": "https://atifmarwat.github.io/AU-Digitals/#website", "url": "https://atifmarwat.github.io/AU-Digitals/", "name": "AU Digitals", "publisher": {"@id": "https://atifmarwat.github.io/AU-Digitals/#business"}}, {"@type": "FAQPage", "@id": "https://atifmarwat.github.io/AU-Digitals/#faq", "mainEntity": [{"@type": "Question", "name": "What does a digital marketing agency do?", "acceptedAnswer": {"@type": "Answer", "text": "A digital marketing agency helps businesses grow online by managing their website, SEO, social media, ads, and overall digital strategy."}}, {"@type": "Question", "name": "Which services does my business need?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your goals and current online presence. During our free audit, we review your situation and recommend what you need."}}, {"@type": "Question", "name": "How much do your services cost?", "acceptedAnswer": {"@type": "Answer", "text": "Every project is different. Contact us to discuss your requirements and we will provide a clear, no-obligation quote."}}, {"@type": "Question", "name": "Where is your team based?", "acceptedAnswer": {"@type": "Answer", "text": "AU Digitals works remotely and serves clients worldwide."}}, {"@type": "Question", "name": "What does the free marketing audit include?", "acceptedAnswer": {"@type": "Answer", "text": "Our free audit includes a review of your website, Google presence, social media, and competitors, with actionable recommendations."}}]}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#home">Skip to content</a>
 
 <!-- ================= HEADER & NAVIGATION ================= -->
 <header>
@@ -529,18 +545,18 @@
         <li class="dropdown">
           <a href="#services">Services</a>
           <ul class="dropdown-menu">
-            <li><a href="#services">SEO &amp; Search Marketing</a></li>
-            <li><a href="#services">Website Design</a></li>
-            <li><a href="#services">Social Media Marketing</a></li>
-            <li><a href="#services">Paid Advertising</a></li>
-            <li><a href="#services">Branding &amp; Design</a></li>
-            <li><a href="#services">Content Marketing</a></li>
-            <li><a href="#services">Video Editing</a></li>
-            <li><a href="#services">Email Marketing</a></li>
-            <li><a href="#services">AI Automation</a></li>
-            <li><a href="#services">App Development</a></li>
-            <li><a href="#services">Shopify &amp; E-commerce</a></li>
-            <li><a href="#services">Analytics &amp; CRO</a></li>
+            <li><a href="#seo">SEO &amp; Search Marketing</a></li>
+            <li><a href="#website-design">Website Design</a></li>
+            <li><a href="#social-media">Social Media Marketing</a></li>
+            <li><a href="#paid-advertising">Paid Advertising</a></li>
+            <li><a href="#branding">Branding &amp; Design</a></li>
+            <li><a href="#content-marketing">Content Marketing</a></li>
+            <li><a href="#video-editing">Video Editing</a></li>
+            <li><a href="#email-marketing">Email Marketing</a></li>
+            <li><a href="#ai-automation">AI Automation</a></li>
+            <li><a href="#app-development">App Development</a></li>
+            <li><a href="#shopify">Shopify &amp; E-commerce</a></li>
+            <li><a href="#analytics">Analytics &amp; CRO</a></li>
           </ul>
         </li>
         <li><a href="#contact">Contact Us</a></li>
@@ -550,7 +566,7 @@
     <a href="#contact" class="btn btn-primary">Discuss Your Project</a>
     
     <!-- Mobile Toggle -->
-    <button class="menu-btn" id="menuBtn">☰</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">☰</button>
   </div>
 </header>
 
@@ -566,18 +582,18 @@
       </button>
       <!-- Submenu (Opens on click) -->
       <ul class="mobile-submenu" id="mobileSubmenu">
-        <li><a href="#services" class="nav-link">SEO &amp; Search Marketing</a></li>
-        <li><a href="#services" class="nav-link">Website Design</a></li>
-        <li><a href="#services" class="nav-link">Social Media Marketing</a></li>
-        <li><a href="#services" class="nav-link">Paid Advertising</a></li>
-        <li><a href="#services" class="nav-link">Branding &amp; Design</a></li>
-        <li><a href="#services" class="nav-link">Content Marketing</a></li>
-        <li><a href="#services" class="nav-link">Video Editing</a></li>
-        <li><a href="#services" class="nav-link">Email Marketing</a></li>
-        <li><a href="#services" class="nav-link">AI Automation</a></li>
-        <li><a href="#services" class="nav-link">App Development</a></li>
-        <li><a href="#services" class="nav-link">Shopify &amp; E-commerce</a></li>
-        <li><a href="#services" class="nav-link">Analytics &amp; CRO</a></li>
+        <li><a href="#seo" class="nav-link">SEO &amp; Search Marketing</a></li>
+        <li><a href="#website-design" class="nav-link">Website Design</a></li>
+        <li><a href="#social-media" class="nav-link">Social Media Marketing</a></li>
+        <li><a href="#paid-advertising" class="nav-link">Paid Advertising</a></li>
+        <li><a href="#branding" class="nav-link">Branding &amp; Design</a></li>
+        <li><a href="#content-marketing" class="nav-link">Content Marketing</a></li>
+        <li><a href="#video-editing" class="nav-link">Video Editing</a></li>
+        <li><a href="#email-marketing" class="nav-link">Email Marketing</a></li>
+        <li><a href="#ai-automation" class="nav-link">AI Automation</a></li>
+        <li><a href="#app-development" class="nav-link">App Development</a></li>
+        <li><a href="#shopify" class="nav-link">Shopify &amp; E-commerce</a></li>
+        <li><a href="#analytics" class="nav-link">Analytics &amp; CRO</a></li>
       </ul>
     </li>
     <li><a href="#contact" class="nav-link">Contact Us</a></li>
@@ -701,7 +717,7 @@
     <div class="services-grid">
 
       <!-- 1 -->
-      <div class="service-card">
+      <div class="service-card" id="seo">
         <div class="service-num">01</div>
         <h3>SEO &amp; Search Marketing</h3>
         <p>Improve your website's search visibility and help potential customers discover your business through organic search.</p>
@@ -714,7 +730,7 @@
       </div>
 
       <!-- 2 -->
-      <div class="service-card">
+      <div class="service-card" id="website-design">
         <div class="service-num">02</div>
         <h3>Website Design &amp; Development</h3>
         <p>Build a professional online presence with a website designed around your business, services, and customers.</p>
@@ -728,7 +744,7 @@
       </div>
 
       <!-- 3 -->
-      <div class="service-card">
+      <div class="service-card" id="social-media">
         <div class="service-num">03</div>
         <h3>Social Media Marketing</h3>
         <p>Build a consistent social media presence and connect with your target audience across relevant platforms.</p>
@@ -741,7 +757,7 @@
       </div>
 
       <!-- 4 -->
-      <div class="service-card">
+      <div class="service-card" id="paid-advertising">
         <div class="service-num">04</div>
         <h3>Paid Advertising</h3>
         <p>Reach relevant audiences through targeted advertising campaigns designed around your business objectives.</p>
@@ -754,7 +770,7 @@
       </div>
 
       <!-- 5 -->
-      <div class="service-card">
+      <div class="service-card" id="branding">
         <div class="service-num">05</div>
         <h3>Branding &amp; Graphic Design</h3>
         <p>Create a consistent visual identity that helps your business communicate professionally.</p>
@@ -766,7 +782,7 @@
       </div>
 
       <!-- 6 -->
-      <div class="service-card">
+      <div class="service-card" id="content-marketing">
         <div class="service-num">06</div>
         <h3>Content Marketing</h3>
         <p>Create useful and relevant content that communicates your services, answers customer questions, and supports your digital marketing strategy.</p>
@@ -778,7 +794,7 @@
       </div>
 
       <!-- 7 -->
-      <div class="service-card">
+      <div class="service-card" id="video-editing">
         <div class="service-num">07</div>
         <h3>Video Editing &amp; Creative Content</h3>
         <p>Turn your video footage into engaging content for websites, social media, and digital advertising.</p>
@@ -791,7 +807,7 @@
       </div>
 
       <!-- 8 -->
-      <div class="service-card">
+      <div class="service-card" id="email-marketing">
         <div class="service-num">08</div>
         <h3>Email Marketing</h3>
         <p>Build customer relationships and communicate with your audience through planned email campaigns.</p>
@@ -803,7 +819,7 @@
       </div>
 
       <!-- 9 -->
-      <div class="service-card">
+      <div class="service-card" id="ai-automation">
         <div class="service-num">09</div>
         <h3>AI Automation &amp; Business Workflows</h3>
         <p>Use appropriate automation tools to reduce repetitive tasks and improve business workflows.</p>
@@ -816,7 +832,7 @@
       </div>
 
       <!-- 10 -->
-      <div class="service-card">
+      <div class="service-card" id="app-development">
         <div class="service-num">10</div>
         <h3>App Development &amp; Custom Solutions</h3>
         <p>Develop digital tools and applications around specific business requirements.</p>
@@ -828,7 +844,7 @@
       </div>
 
       <!-- 11 -->
-      <div class="service-card">
+      <div class="service-card" id="shopify">
         <div class="service-num">11</div>
         <h3>Shopify &amp; E-commerce Solutions</h3>
         <p>Build and improve online stores that make it easier for customers to browse products and complete purchases.</p>
@@ -841,7 +857,7 @@
       </div>
 
       <!-- 12 -->
-      <div class="service-card">
+      <div class="service-card" id="analytics">
         <div class="service-num">12</div>
         <h3>Analytics &amp; Conversion Optimization</h3>
         <p>Understand how visitors interact with your website and identify opportunities to improve the customer journey.</p>
@@ -899,10 +915,10 @@
           </div>
         </div>
         <div class="contact-item">
-          <div class="contact-icon">📞</div>
+          <div class="contact-icon">✓</div>
           <div>
-            <h4>Call Us</h4>
-            <p>+92 300 1234567</p>
+            <h4>Free Audit</h4>
+            <p>Request a free marketing audit using the form</p>
           </div>
         </div>
         <div class="contact-item">
@@ -927,6 +943,10 @@
           <div class="form-group">
             <label for="contactEmail">Email Address</label>
             <input id="contactEmail" name="email" type="email" placeholder="john@example.com" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label for="contactPhone">Phone / WhatsApp (optional)</label>
+            <input id="contactPhone" name="phone" type="tel" placeholder="+92 ..." autocomplete="tel">
           </div>
           <div class="form-group">
             <label for="contactService">Service Required</label>
@@ -1062,34 +1082,28 @@
           Digital Marketing &amp; Website Solutions. Helping businesses grow online with
           strategy, design, and technology that actually works.
         </p>
-        <div class="social-links">
-          <a href="#" title="Facebook">Fb</a>
-          <a href="#" title="Instagram">Ig</a>
-          <a href="#" title="LinkedIn">In</a>
-          <a href="#" title="TikTok">Tk</a>
-          <a href="#" title="YouTube">Yt</a>
-        </div>
+        <div class="social-links"><a href="mailto:atifkhandik25@gmail.com" title="Email AU Digitals">Email</a></div>
       </div>
 
       <div class="footer-col">
         <h5>Top Services</h5>
         <ul>
-          <li><a href="#services">SEO &amp; Search Marketing</a></li>
-          <li><a href="#services">Website Design</a></li>
-          <li><a href="#services">Social Media Marketing</a></li>
-          <li><a href="#services">Paid Advertising</a></li>
-          <li><a href="#services">Branding &amp; Design</a></li>
+          <li><a href="#seo">SEO &amp; Search Marketing</a></li>
+          <li><a href="#website-design">Website Design</a></li>
+          <li><a href="#social-media">Social Media Marketing</a></li>
+          <li><a href="#paid-advertising">Paid Advertising</a></li>
+          <li><a href="#branding">Branding &amp; Design</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h5>More Services</h5>
         <ul>
-          <li><a href="#services">Content Marketing</a></li>
-          <li><a href="#services">Video Editing</a></li>
-          <li><a href="#services">Email Marketing</a></li>
-          <li><a href="#services">AI Automation</a></li>
-          <li><a href="#services">Shopify &amp; E-commerce</a></li>
+          <li><a href="#content-marketing">Content Marketing</a></li>
+          <li><a href="#video-editing">Video Editing</a></li>
+          <li><a href="#email-marketing">Email Marketing</a></li>
+          <li><a href="#ai-automation">AI Automation</a></li>
+          <li><a href="#shopify">Shopify &amp; E-commerce</a></li>
         </ul>
       </div>
 
@@ -1098,8 +1112,8 @@
         <ul>
           <li><a href="#about">About Us</a></li>
           <li><a href="#contact">Contact Us</a></li>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
         </ul>
       </div>
     </div>
@@ -1238,5 +1252,6 @@
     });
   })();
 </script>
+<div class="mobile-cta"><a href="#contact">Get a Free Audit</a></div>
 </body>
 </html>
