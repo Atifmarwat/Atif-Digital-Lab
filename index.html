@@ -890,7 +890,7 @@
           <div class="contact-icon">📧</div>
           <div>
             <h4>Email Us</h4>
-            <p>hello@atifdigitallab.com</p>
+            <p>AUDigitals@gmail.com</p>
           </div>
         </div>
         <div class="contact-item">
@@ -910,24 +910,29 @@
       </div>
 
       <div class="contact-form">
-        <form action="#" method="POST">
+        <form id="contactForm" action="https://formsubmit.co/AUDigitals@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New AU Digitals website enquiry">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-group">
-            <label>Full Name</label>
-            <input type="text" placeholder="John Doe" required>
+            <label for="contactName">Full Name</label>
+            <input id="contactName" name="name" type="text" placeholder="John Doe" autocomplete="name" required>
           </div>
           <div class="form-group">
-            <label>Email Address</label>
-            <input type="email" placeholder="john@example.com" required>
+            <label for="contactEmail">Email Address</label>
+            <input id="contactEmail" name="email" type="email" placeholder="john@example.com" autocomplete="email" required>
           </div>
           <div class="form-group">
-            <label>Service Required</label>
-            <input type="text" placeholder="e.g. SEO, Website Design" required>
+            <label for="contactService">Service Required</label>
+            <input id="contactService" name="service" type="text" placeholder="e.g. SEO, Website Design" required>
           </div>
           <div class="form-group">
-            <label>Message</label>
-            <textarea placeholder="Tell us about your project..." required></textarea>
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" placeholder="Tell us about your project..." required></textarea>
           </div>
           <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+          <p id="formStatus" role="status" aria-live="polite" style="margin-top:16px;text-align:center;font-weight:600;"></p>
         </form>
       </div>
     </div>
@@ -1178,6 +1183,48 @@
       });
     }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
     targets.forEach(el => observer.observe(el));
+  })();
+</script>
+
+<script>
+  // Contact form -> FormSubmit (free) -> AUDigitals@gmail.com
+  (() => {
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    if (!form) return;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = form.querySelector('button[type="submit"]');
+      const data = Object.fromEntries(new FormData(form).entries());
+      data._replyto = data.email;
+      button.disabled = true;
+      button.textContent = 'Sending...';
+      status.textContent = '';
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/AUDigitals@gmail.com', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+          body: JSON.stringify(data)
+        });
+        const result = await res.json().catch(() => ({}));
+        if (String(result.success) === 'true') {
+          form.reset();
+          status.style.color = 'var(--accent-2)';
+          status.textContent = 'Thank you! Your message has been sent. We will reply soon.';
+        } else if (/activation/i.test(result.message || '')) {
+          status.style.color = 'var(--accent-2)';
+          status.textContent = 'Thank you! Your message has been received.';
+        } else {
+          throw new Error(result.message || 'Submission failed');
+        }
+      } catch (error) {
+        status.style.color = '#f87171';
+        status.textContent = 'Sorry, the message could not be sent. Please email us at AUDigitals@gmail.com.';
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Send Message';
+      }
+    });
   })();
 </script>
 </body>
