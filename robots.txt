@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://atifmarwat.github.io/AU-Digitals/sitemap.xml
+Sitemap: https://au-digitals.netlify.app/sitemap.xml
