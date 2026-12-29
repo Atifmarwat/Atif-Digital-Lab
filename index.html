@@ -607,8 +607,7 @@
     <nav class="desktop-nav">
       <ul>
         <li><a href="#home">Home</a></li>
-        <li><a href="#about">About Us</a></li>
-        <li class="dropdown">
+                <li class="dropdown">
           <a href="#services">Services</a>
           <ul class="dropdown-menu">
             <li><a href="#gmb">GMB Optimization</a></li>
@@ -620,6 +619,7 @@
           </ul>
         </li>
         <li><a href="#portfolio">Portfolio</a></li>
+<li><a href="#about">About Us</a></li>
         <li><a href="#contact">Contact Us</a></li>
       </ul>
     </nav>
@@ -635,8 +635,7 @@
 <div class="mobile-nav" id="mobileNav">
   <ul>
     <li><a href="#home" class="nav-link">Home</a></li>
-    <li><a href="#about" class="nav-link">About Us</a></li>
-    <li>
+        <li>
       <!-- Dropdown Button (Closed by default) -->
       <button class="mobile-dropdown-btn" id="mobileDropdownBtn" aria-expanded="false" aria-controls="mobileSubmenu">
         Services <span>▼</span>
@@ -652,6 +651,7 @@
       </ul>
     </li>
     <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+<li><a href="#about" class="nav-link">About Us</a></li>
     <li><a href="#contact" class="nav-link">Contact Us</a></li>
   </ul>
   <a href="#contact" class="btn btn-primary nav-link">Discuss Your Project</a>
@@ -684,36 +684,96 @@
     </div>
   </div>
 </section>
-
-<!-- ================= HOW IT WORKS ================= -->
-<section class="how-section" id="how">
+<!-- ================= SERVICES ================= -->
+<section id="services">
   <div class="container">
-    <div class="section-head" style="text-align: left; margin: 0 0 50px 0; max-width: 100%;">
-      <span class="kicker">HOW IT WORKS</span>
-      <h2>Our Simple 4-Step Process</h2>
+    <div class="section-head">
+      <span class="kicker">Our Digital Services</span>
+      <h2>Our Core Services to Help You <span>Get Found &amp; Grow</span></h2>
+      <p>
+        We understand that businesses need more than just a website to build a strong online
+        presence. They need the right combination of digital strategies, creative solutions,
+        and technology. Explore our services and find the solutions that match your business needs.
+      </p>
     </div>
 
-    <div class="how-grid">
-      <div class="how-step">
-        <h4>01 · Free Audit</h4>
-        <p>We review your website, Google presence, social media and competitors.</p>
+    <div class="core-grid">
+      <div class="core-card" id="gmb"><span class="core-badge">CORE</span><div class="core-icon">📍</div><h3>GMB Optimization</h3><p>Google Business Profile setup and optimization so nearby customers find you on Google Maps and Search — with the right categories, photos, services and reviews strategy.</p><a href="#contact" data-service="GMB Optimization">Get GMB help →</a></div>
+      <div class="core-card" id="local-seo"><span class="core-badge">CORE</span><div class="core-icon">🗺️</div><h3>Local SEO</h3><p>Rank in your city and service area with local keywords, citations, location pages and Google Maps visibility that brings calls and enquiries.</p><a href="#contact" data-service="Local SEO">Get Local SEO →</a></div>
+      <div class="core-card" id="seo"><span class="core-badge">CORE</span><div class="core-icon">🔍</div><h3>SEO</h3><p>Technical, on-page and content SEO that improves your Google rankings and brings steady organic traffic — without paying for every click.</p><a href="#contact" data-service="SEO">Get SEO →</a></div>
+      <div class="core-card" id="website-design"><span class="core-badge">CORE</span><div class="core-icon">💻</div><h3>Website Designing</h3><p>Fast, modern, mobile-friendly websites designed to turn visitors into enquiries — built around your services and customers.</p><a href="#contact" data-service="Website Designing">Get a website →</a></div>
+      <div class="core-card" id="paid-advertising"><span class="core-badge">CORE</span><div class="core-icon">🎯</div><h3>Paid Ads</h3><p>Google Ads and Meta Ads campaigns focused on leads and sales, with clear tracking so you know exactly what your budget returns.</p><a href="#contact" data-service="Paid Ads">Get Paid Ads →</a></div>
+    </div>
+  </div>
+</section>
+<!-- ================= CLIENT WORK / PORTFOLIO ================= -->
+<section class="portfolio-section" id="portfolio">
+  <div class="container">
+    <span class="kicker">CLIENT WORK</span>
+    <h2>Our Work &amp; <span>Client Portfolio</span></h2>
+    <p class="sub-text">Real client projects across GMB profiles, Local SEO, websites and paid ads.</p>
+    <h3 style="margin-top:44px;font-size:1.5rem;">📍 GMB Profiles</h3>
+    <div class="portfolio-grid">
+      <article class="portfolio-card">
+        <div class="gmb-mock">
+          <div class="pin">📍</div>
+          <h3>Savera Naeem Clinical Psychologist</h3>
+          <p>Psychologist · Dera Ismail Khan, Pakistan</p>
+          <p style="color:#FFD166;font-weight:800;margin-top:10px;">★★★★★ 5.0 · 3 Google reviews</p>
+        </div>
+        <div class="portfolio-body">
+          <p>GMB profile work for Savera Naeem Clinical Psychologist, done as team work — helping the practice get found by nearby patients on Google Search and Google Maps.</p>
+          <div class="work-tags"><span>GMB Optimization</span><span>Categories &amp; Services</span><span>Profile Photos</span><span>Reviews Strategy</span><span>Local Visibility</span></div>
+          <a href="https://share.google/YDtswfNTkT3FFiysk" target="_blank" rel="noopener">View GMB Profile ↗</a><br><br>
+          <a href="#contact" data-service="GMB Optimization">Want your GMB profile optimized? →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ================= CLIENT REVIEWS ================= -->
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <span class="kicker">CLIENT REVIEWS</span>
+    <h2>What clients <span>say</span></h2>
+    <div class="sub-text">
+      Real reviews from clients on Upwork and Fiverr. <a href="#portfolio">See our work →</a>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Zia delivered a well-edited YouTube video and was communicative throughout the project. He followed instructions, maintained a clear workflow, and submitted the chapters on time. The editing quality was solid, with good pacing and attention to detail."</p>
+        </div>
+        <div>
+          <div class="review-author">Wildlife YouTube channel</div>
+          <div class="review-source">Upwork · 5.0</div>
+        </div>
       </div>
-      <div class="how-step">
-        <h4>02 · Strategy</h4>
-        <p>You get a clear plan with the few changes that will make the biggest difference.</p>
+      <div class="review-card">
+        <div>
+          <div class="stars">★★★★☆</div>
+          <p class="review-text">"He built a professional and fully functional e-commerce website for my watch business. The website looks clean, modern, and works smoothly on both desktop and mobile. He understood my requirements very well, communicated clearly, and completed the work on time."</p>
+        </div>
+        <div>
+          <div class="review-author">Aamir, watch store owner</div>
+          <div class="review-source">Fiverr · Pakistan</div>
+        </div>
       </div>
-      <div class="how-step">
-        <h4>03 · Execution</h4>
-        <p>We design, write and build everything, keeping you updated at every step.</p>
-      </div>
-      <div class="how-step">
-        <h4>04 · Growth</h4>
-        <p>Ongoing improvements and simple reports, so you always know what is working.</p>
+      <div class="review-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Zia is a very very good freelancer, hardworking and great to work with. I wish you all the best for your future work Zia and look forward to working with you again!"</p>
+        </div>
+        <div>
+          <div class="review-author">Urdu vlog YouTube channel</div>
+          <div class="review-source">Upwork · 5.0</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
-
 <!-- ================= CHALLENGES SECTION (Previously X-Section) ================= -->
 <section class="challenges-section">
   <div class="container">
@@ -761,30 +821,34 @@
     </div>
   </div>
 </section>
-
-<!-- ================= SERVICES ================= -->
-<section id="services">
+<!-- ================= HOW IT WORKS ================= -->
+<section class="how-section" id="how">
   <div class="container">
-    <div class="section-head">
-      <span class="kicker">Our Digital Services</span>
-      <h2>Our Core Services to Help You <span>Get Found &amp; Grow</span></h2>
-      <p>
-        We understand that businesses need more than just a website to build a strong online
-        presence. They need the right combination of digital strategies, creative solutions,
-        and technology. Explore our services and find the solutions that match your business needs.
-      </p>
+    <div class="section-head" style="text-align: left; margin: 0 0 50px 0; max-width: 100%;">
+      <span class="kicker">HOW IT WORKS</span>
+      <h2>Our Simple 4-Step Process</h2>
     </div>
 
-    <div class="core-grid">
-      <div class="core-card" id="gmb"><span class="core-badge">CORE</span><div class="core-icon">📍</div><h3>GMB Optimization</h3><p>Google Business Profile setup and optimization so nearby customers find you on Google Maps and Search — with the right categories, photos, services and reviews strategy.</p><a href="#contact" data-service="GMB Optimization">Get GMB help →</a></div>
-      <div class="core-card" id="local-seo"><span class="core-badge">CORE</span><div class="core-icon">🗺️</div><h3>Local SEO</h3><p>Rank in your city and service area with local keywords, citations, location pages and Google Maps visibility that brings calls and enquiries.</p><a href="#contact" data-service="Local SEO">Get Local SEO →</a></div>
-      <div class="core-card" id="seo"><span class="core-badge">CORE</span><div class="core-icon">🔍</div><h3>SEO</h3><p>Technical, on-page and content SEO that improves your Google rankings and brings steady organic traffic — without paying for every click.</p><a href="#contact" data-service="SEO">Get SEO →</a></div>
-      <div class="core-card" id="website-design"><span class="core-badge">CORE</span><div class="core-icon">💻</div><h3>Website Designing</h3><p>Fast, modern, mobile-friendly websites designed to turn visitors into enquiries — built around your services and customers.</p><a href="#contact" data-service="Website Designing">Get a website →</a></div>
-      <div class="core-card" id="paid-advertising"><span class="core-badge">CORE</span><div class="core-icon">🎯</div><h3>Paid Ads</h3><p>Google Ads and Meta Ads campaigns focused on leads and sales, with clear tracking so you know exactly what your budget returns.</p><a href="#contact" data-service="Paid Ads">Get Paid Ads →</a></div>
+    <div class="how-grid">
+      <div class="how-step">
+        <h4>01 · Free Audit</h4>
+        <p>We review your website, Google presence, social media and competitors.</p>
+      </div>
+      <div class="how-step">
+        <h4>02 · Strategy</h4>
+        <p>You get a clear plan with the few changes that will make the biggest difference.</p>
+      </div>
+      <div class="how-step">
+        <h4>03 · Execution</h4>
+        <p>We design, write and build everything, keeping you updated at every step.</p>
+      </div>
+      <div class="how-step">
+        <h4>04 · Growth</h4>
+        <p>Ongoing improvements and simple reports, so you always know what is working.</p>
+      </div>
     </div>
   </div>
 </section>
-
 <!-- ================= ABOUT US ================= -->
 <section class="about-section" id="about">
   <div class="container">
@@ -809,7 +873,6 @@
     </div>
   </div>
 </section>
-
 <!-- ================= TRUST ================= -->
 <section class="trust-section" id="trust">
   <div class="container">
@@ -829,7 +892,81 @@
     </div>
   </div>
 </section>
+<!-- ================= FAQ ================= -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <span class="faq-kicker">FAQ</span>
+    <h2>Frequently asked questions</h2>
 
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>What does a digital marketing agency do?</summary>
+        <div class="faq-content">
+          <p>A digital marketing agency helps businesses grow online by managing their website, SEO, social media, ads, and overall digital strategy. We handle the technical and creative work so you can focus on running your business.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Which services does my business need?</summary>
+        <div class="faq-content">
+          <p>It depends on your goals and current online presence. During our free audit, we'll review your situation and recommend exactly what you need — nothing more, nothing less.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>How much do your services cost?</summary>
+        <div class="faq-content">
+          <p>Every project is different. We offer transparent pricing based on the scope of work. Contact us to discuss your requirements and we'll provide a clear, no-obligation quote.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Do you only work with trades and construction businesses?</summary>
+        <div class="faq-content">
+          <p>No, we work with all types of businesses. While we have experience in trades and construction, our digital marketing strategies apply to any business looking to grow online.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Where is your team based?</summary>
+        <div class="faq-content">
+          <p>We are a global digital agency. Our team works remotely, allowing us to serve clients worldwide. We communicate clearly and keep you updated at every step.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>What does the free marketing audit include?</summary>
+        <div class="faq-content">
+          <p>Our free audit includes a review of your website, Google presence, social media, and competitors. We'll identify your "X" factor and provide a clear plan with actionable recommendations.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>How long does a project take?</summary>
+        <div class="faq-content"><p>It depends on the scope. A landing page can take days, while a full website or SEO campaign takes longer. We agree a clear timeline in your quote before work starts.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Will I own my website and accounts?</summary>
+        <div class="faq-content"><p>Yes. Your website, content and business accounts belong to you. We build everything so you stay in control.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>How will I know the work is progressing?</summary>
+        <div class="faq-content"><p>We keep you updated during the project and share simple progress reports, so you always know what was done and what is next.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Do you provide support after launch?</summary>
+        <div class="faq-content"><p>Yes, we can help with updates, maintenance and ongoing marketing after your website or campaign goes live.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+<!-- ================= FINAL CTA ================= -->
+<section class="final-cta">
+  <div class="container">
+    <h2>Ready to Grow Your <span>Business?</span></h2>
+    <p>Book a free marketing audit and get a clear plan for your business.</p>
+    <a href="#contact" class="btn btn-primary">Get a Free Marketing Audit</a>
+    <div class="trust-badges">
+      <span>100% free</span>
+      <span>No obligation</span>
+      <span>You talk directly to the founder</span>
+    </div>
+  </div>
+</section>
 <!-- ================= CONTACT US ================= -->
 <section class="contact-section" id="contact">
   <div class="container">
@@ -893,153 +1030,6 @@
           <p id="formStatus" role="status" aria-live="polite" style="margin-top:16px;text-align:center;font-weight:600;"></p>
         </form>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CLIENT WORK / PORTFOLIO ================= -->
-<section class="portfolio-section" id="portfolio">
-  <div class="container">
-    <span class="kicker">CLIENT WORK</span>
-    <h2>Our Work &amp; <span>Client Portfolio</span></h2>
-    <p class="sub-text">Real client projects across GMB profiles, Local SEO, websites and paid ads.</p>
-    <h3 style="margin-top:44px;font-size:1.5rem;">📍 GMB Profiles</h3>
-    <div class="portfolio-grid">
-      <article class="portfolio-card">
-        <div class="gmb-mock">
-          <div class="pin">📍</div>
-          <h3>Savera Naeem Clinical Psychologist</h3>
-          <p>Psychologist · Dera Ismail Khan, Pakistan</p>
-          <p style="color:#FFD166;font-weight:800;margin-top:10px;">★★★★★ 5.0 · 3 Google reviews</p>
-        </div>
-        <div class="portfolio-body">
-          <p>GMB profile work for Savera Naeem Clinical Psychologist, done as team work — helping the practice get found by nearby patients on Google Search and Google Maps.</p>
-          <div class="work-tags"><span>GMB Optimization</span><span>Categories &amp; Services</span><span>Profile Photos</span><span>Reviews Strategy</span><span>Local Visibility</span></div>
-          <a href="https://share.google/YDtswfNTkT3FFiysk" target="_blank" rel="noopener">View GMB Profile ↗</a><br><br>
-          <a href="#contact" data-service="GMB Optimization">Want your GMB profile optimized? →</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CLIENT REVIEWS ================= -->
-<section class="reviews-section" id="reviews">
-  <div class="container">
-    <span class="kicker">CLIENT REVIEWS</span>
-    <h2>What clients <span>say</span></h2>
-    <div class="sub-text">
-      Real reviews from clients on Upwork and Fiverr. <a href="#portfolio">See our work →</a>
-    </div>
-
-    <div class="reviews-grid">
-      <div class="review-card">
-        <div>
-          <div class="stars">★★★★★</div>
-          <p class="review-text">"Zia delivered a well-edited YouTube video and was communicative throughout the project. He followed instructions, maintained a clear workflow, and submitted the chapters on time. The editing quality was solid, with good pacing and attention to detail."</p>
-        </div>
-        <div>
-          <div class="review-author">Wildlife YouTube channel</div>
-          <div class="review-source">Upwork · 5.0</div>
-        </div>
-      </div>
-      <div class="review-card">
-        <div>
-          <div class="stars">★★★★☆</div>
-          <p class="review-text">"He built a professional and fully functional e-commerce website for my watch business. The website looks clean, modern, and works smoothly on both desktop and mobile. He understood my requirements very well, communicated clearly, and completed the work on time."</p>
-        </div>
-        <div>
-          <div class="review-author">Aamir, watch store owner</div>
-          <div class="review-source">Fiverr · Pakistan</div>
-        </div>
-      </div>
-      <div class="review-card">
-        <div>
-          <div class="stars">★★★★★</div>
-          <p class="review-text">"Zia is a very very good freelancer, hardworking and great to work with. I wish you all the best for your future work Zia and look forward to working with you again!"</p>
-        </div>
-        <div>
-          <div class="review-author">Urdu vlog YouTube channel</div>
-          <div class="review-source">Upwork · 5.0</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FAQ ================= -->
-<section class="faq-section" id="faq">
-  <div class="container">
-    <span class="faq-kicker">FAQ</span>
-    <h2>Frequently asked questions</h2>
-
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary>What does a digital marketing agency do?</summary>
-        <div class="faq-content">
-          <p>A digital marketing agency helps businesses grow online by managing their website, SEO, social media, ads, and overall digital strategy. We handle the technical and creative work so you can focus on running your business.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Which services does my business need?</summary>
-        <div class="faq-content">
-          <p>It depends on your goals and current online presence. During our free audit, we'll review your situation and recommend exactly what you need — nothing more, nothing less.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>How much do your services cost?</summary>
-        <div class="faq-content">
-          <p>Every project is different. We offer transparent pricing based on the scope of work. Contact us to discuss your requirements and we'll provide a clear, no-obligation quote.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Do you only work with trades and construction businesses?</summary>
-        <div class="faq-content">
-          <p>No, we work with all types of businesses. While we have experience in trades and construction, our digital marketing strategies apply to any business looking to grow online.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Where is your team based?</summary>
-        <div class="faq-content">
-          <p>We are a global digital agency. Our team works remotely, allowing us to serve clients worldwide. We communicate clearly and keep you updated at every step.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>What does the free marketing audit include?</summary>
-        <div class="faq-content">
-          <p>Our free audit includes a review of your website, Google presence, social media, and competitors. We'll identify your "X" factor and provide a clear plan with actionable recommendations.</p>
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>How long does a project take?</summary>
-        <div class="faq-content"><p>It depends on the scope. A landing page can take days, while a full website or SEO campaign takes longer. We agree a clear timeline in your quote before work starts.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary>Will I own my website and accounts?</summary>
-        <div class="faq-content"><p>Yes. Your website, content and business accounts belong to you. We build everything so you stay in control.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary>How will I know the work is progressing?</summary>
-        <div class="faq-content"><p>We keep you updated during the project and share simple progress reports, so you always know what was done and what is next.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary>Do you provide support after launch?</summary>
-        <div class="faq-content"><p>Yes, we can help with updates, maintenance and ongoing marketing after your website or campaign goes live.</p></div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FINAL CTA ================= -->
-<section class="final-cta">
-  <div class="container">
-    <h2>Ready to Grow Your <span>Business?</span></h2>
-    <p>Book a free marketing audit and get a clear plan for your business.</p>
-    <a href="#contact" class="btn btn-primary">Get a Free Marketing Audit</a>
-    <div class="trust-badges">
-      <span>100% free</span>
-      <span>No obligation</span>
-      <span>You talk directly to the founder</span>
     </div>
   </div>
 </section>
