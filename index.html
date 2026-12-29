@@ -504,6 +504,11 @@
   .btn-primary{color:#000}
   .final-cta h2 span{color:#000}
   ::selection{background:#66FCF1;color:#041016}
+
+  /* Mobile Services submenu: closed by default, opens only on Services click */
+  .mobile-nav .mobile-submenu{display:none !important}
+  .mobile-nav .mobile-submenu.active{display:flex !important}
+  .mobile-dropdown-btn span{display:inline-block;transition:transform .3s ease}
 </style>
 </head>
 <body>
@@ -556,7 +561,7 @@
     <li><a href="#about" class="nav-link">About Us</a></li>
     <li>
       <!-- Dropdown Button (Closed by default) -->
-      <button class="mobile-dropdown-btn" id="mobileDropdownBtn">
+      <button class="mobile-dropdown-btn" id="mobileDropdownBtn" aria-expanded="false" aria-controls="mobileSubmenu">
         Services <span>▼</span>
       </button>
       <!-- Submenu (Opens on click) -->
@@ -1127,6 +1132,10 @@
   // Open/Close Mobile Main Menu
   menuBtn.addEventListener('click', () => {
     mobileNav.classList.toggle('active');
+    // Services submenu always starts closed; it opens only when Services is clicked
+    mobileSubmenu.classList.remove('active');
+    mobileDropdownBtn.setAttribute('aria-expanded', 'false');
+    mobileDropdownBtn.querySelector('span').style.transform = 'rotate(0deg)';
     if(mobileNav.classList.contains('active')) {
       menuBtn.innerHTML = '✕';
       document.body.style.overflow = 'hidden'; // Prevent background scrolling
@@ -1139,6 +1148,7 @@
   // Toggle Mobile Dropdown (Services) - Starts Closed by Default
   mobileDropdownBtn.addEventListener('click', () => {
     mobileSubmenu.classList.toggle('active');
+    mobileDropdownBtn.setAttribute('aria-expanded', mobileSubmenu.classList.contains('active'));
     // Rotate the arrow
     mobileDropdownBtn.querySelector('span').style.transform = 
       mobileSubmenu.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
@@ -1153,6 +1163,7 @@
       
       // Also close dropdown if a service is clicked
       mobileSubmenu.classList.remove('active');
+      mobileDropdownBtn.setAttribute('aria-expanded', 'false');
       mobileDropdownBtn.querySelector('span').style.transform = 'rotate(0deg)';
     });
   });
