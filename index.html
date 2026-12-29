@@ -537,6 +537,17 @@
   .core-card a{color:var(--accent-2);font-weight:800}
   .core-badge{position:absolute;top:16px;right:16px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#06231f;font-size:.7rem;font-weight:900;padding:5px 9px;border-radius:999px;letter-spacing:.5px}
   .more-services-head{text-align:center;margin:54px 0 8px}
+
+  .portfolio-section{padding:80px 24px}
+  .portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-top:36px}
+  .portfolio-card{background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.028));border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.24)}
+  .portfolio-card:hover{border-color:rgba(102,252,241,.45)}
+  .gmb-mock{background:linear-gradient(135deg,#123b3a,#0B0C10 65%);padding:34px 28px;border-bottom:1px solid rgba(102,252,241,.3)}
+  .gmb-mock .pin{font-size:2.6rem}.gmb-mock h3{font-size:1.55rem;margin:12px 0 6px}.gmb-mock p{color:#BFE3E0}
+  .portfolio-body{padding:26px 28px}.portfolio-body p{color:var(--muted);margin-bottom:18px}
+  .work-tags{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}
+  .work-tags span{border:1px solid rgba(102,252,241,.35);background:rgba(102,252,241,.07);padding:7px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
+  .portfolio-body a{color:var(--accent-2);font-weight:800}
 </style>
   <link rel="canonical" href="https://atifmarwat.github.io/AU-Digitals/">
   <meta name="robots" content="index, follow">
@@ -575,6 +586,7 @@
             <li><a href="#services">All Services</a></li>
           </ul>
         </li>
+        <li><a href="#portfolio">Portfolio</a></li>
         <li><a href="#contact">Contact Us</a></li>
       </ul>
     </nav>
@@ -606,6 +618,7 @@
         <li><a href="#services" class="nav-link">All Services</a></li>
       </ul>
     </li>
+    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
     <li><a href="#contact" class="nav-link">Contact Us</a></li>
   </ul>
   <a href="#contact" class="btn btn-primary nav-link">Discuss Your Project</a>
@@ -1008,13 +1021,37 @@
   </div>
 </section>
 
+<!-- ================= CLIENT WORK / PORTFOLIO ================= -->
+<section class="portfolio-section" id="portfolio">
+  <div class="container">
+    <span class="kicker">CLIENT WORK</span>
+    <h2>Our Work &amp; <span>Client Portfolio</span></h2>
+    <p class="sub-text">Real client projects across GMB profiles, Local SEO, websites and paid ads.</p>
+    <h3 style="margin-top:44px;font-size:1.5rem;">📍 GMB Profiles</h3>
+    <div class="portfolio-grid">
+      <article class="portfolio-card">
+        <div class="gmb-mock">
+          <div class="pin">📍</div>
+          <h3>Dr Savera</h3>
+          <p>Google Business Profile (GMB)</p>
+        </div>
+        <div class="portfolio-body">
+          <p>GMB profile work for Dr Savera — helping the practice get found by nearby patients on Google Search and Google Maps.</p>
+          <div class="work-tags"><span>GMB Optimization</span><span>Categories &amp; Services</span><span>Profile Photos</span><span>Reviews Strategy</span><span>Local Visibility</span></div>
+          <a href="#contact" data-service="GMB Optimization">Want your GMB profile optimized? →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ================= CLIENT REVIEWS ================= -->
 <section class="reviews-section" id="reviews">
   <div class="container">
     <span class="kicker">CLIENT REVIEWS</span>
     <h2>What clients <span>say</span></h2>
     <div class="sub-text">
-      Real reviews from clients on Upwork and Fiverr. <a href="#services">See our work →</a>
+      Real reviews from clients on Upwork and Fiverr. <a href="#portfolio">See our work →</a>
     </div>
 
     <div class="reviews-grid">
