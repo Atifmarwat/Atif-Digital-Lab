@@ -618,7 +618,6 @@
           <ul class="dropdown-menu">
             <li><a href="#gmb">GMB Setup & Optimization</a></li>
             <li><a href="#local-service-website">Local Service Website</a></li>
-            <li><a href="#local-service-website">Local Service Website</a></li>
           <li><a href="#google-maps-ranking">Google Maps Ranking</a></li>
             <li><a href="#local-citations">Local Citations & Listings</a></li>
             <li><a href="#nap-consistency">NAP Consistency & Cleanup</a></li>
@@ -627,6 +626,22 @@
             <li><a href="#location-pages">Location & Service Area Pages</a></li>
             <li><a href="#local-onpage">Local On-Page SEO & Schema</a></li>
             <li><a href="#services">All Local SEO Services</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="service-areas.html">Service Areas</a>
+          <ul class="dropdown-menu">
+            <li><a href="local-seo-services-in-islamabad.html">Local SEO in Islamabad</a></li>
+            <li><a href="local-seo-services-in-lahore.html">Local SEO in Lahore</a></li>
+            <li><a href="local-seo-services-in-karachi.html">Local SEO in Karachi</a></li>
+            <li><a href="local-seo-services-in-rawalpindi.html">Local SEO in Rawalpindi</a></li>
+            <li><a href="local-seo-services-in-faisalabad.html">Local SEO in Faisalabad</a></li>
+            <li><a href="local-seo-services-in-multan.html">Local SEO in Multan</a></li>
+            <li><a href="local-seo-services-in-peshawar.html">Local SEO in Peshawar</a></li>
+            <li><a href="local-seo-services-in-gujranwala.html">Local SEO in Gujranwala</a></li>
+            <li><a href="local-seo-services-in-sialkot.html">Local SEO in Sialkot</a></li>
+            <li><a href="local-seo-services-in-hyderabad.html">Local SEO in Hyderabad</a></li>
+            <li><a href="service-areas.html">All Service Areas</a></li>
           </ul>
         </li>
         <li><a href="#portfolio">Portfolio</a></li>
@@ -663,6 +678,24 @@
         <li><a href="#location-pages" class="nav-link">Location & Service Area Pages</a></li>
         <li><a href="#local-onpage" class="nav-link">Local On-Page SEO & Schema</a></li>
         <li><a href="#services" class="nav-link">All Local SEO Services</a></li>
+      </ul>
+    </li>
+    <li>
+      <button class="mobile-dropdown-btn" id="mobileAreasBtn" aria-expanded="false" aria-controls="mobileAreasSubmenu">
+        Service Areas <span>▼</span>
+      </button>
+      <ul class="mobile-submenu" id="mobileAreasSubmenu">
+        <li><a href="local-seo-services-in-islamabad.html" class="nav-link">Local SEO in Islamabad</a></li>
+        <li><a href="local-seo-services-in-lahore.html" class="nav-link">Local SEO in Lahore</a></li>
+        <li><a href="local-seo-services-in-karachi.html" class="nav-link">Local SEO in Karachi</a></li>
+        <li><a href="local-seo-services-in-rawalpindi.html" class="nav-link">Local SEO in Rawalpindi</a></li>
+        <li><a href="local-seo-services-in-faisalabad.html" class="nav-link">Local SEO in Faisalabad</a></li>
+        <li><a href="local-seo-services-in-multan.html" class="nav-link">Local SEO in Multan</a></li>
+        <li><a href="local-seo-services-in-peshawar.html" class="nav-link">Local SEO in Peshawar</a></li>
+        <li><a href="local-seo-services-in-gujranwala.html" class="nav-link">Local SEO in Gujranwala</a></li>
+        <li><a href="local-seo-services-in-sialkot.html" class="nav-link">Local SEO in Sialkot</a></li>
+        <li><a href="local-seo-services-in-hyderabad.html" class="nav-link">Local SEO in Hyderabad</a></li>
+        <li><a href="service-areas.html" class="nav-link">All Service Areas</a></li>
       </ul>
     </li>
     <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
@@ -1136,6 +1169,8 @@
   const mobileNav = document.getElementById('mobileNav');
   const mobileDropdownBtn = document.getElementById('mobileDropdownBtn');
   const mobileSubmenu = document.getElementById('mobileSubmenu');
+  const mobileAreasBtn = document.getElementById('mobileAreasBtn');
+  const mobileAreasSubmenu = document.getElementById('mobileAreasSubmenu');
   const navLinks = document.querySelectorAll('.nav-link');
 
   // Open/Close Mobile Main Menu
@@ -1145,6 +1180,9 @@
     mobileSubmenu.classList.remove('active');
     mobileDropdownBtn.setAttribute('aria-expanded', 'false');
     mobileDropdownBtn.querySelector('span').style.transform = 'rotate(0deg)';
+    mobileAreasSubmenu.classList.remove('active');
+    mobileAreasBtn.setAttribute('aria-expanded', 'false');
+    mobileAreasBtn.querySelector('span').style.transform = 'rotate(0deg)';
     if(mobileNav.classList.contains('active')) {
       menuBtn.innerHTML = '✕';
       document.body.style.overflow = 'hidden'; // Prevent background scrolling
@@ -1161,6 +1199,14 @@
     // Rotate the arrow
     mobileDropdownBtn.querySelector('span').style.transform = 
       mobileSubmenu.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+  });
+
+  // Toggle Mobile Dropdown (Service Areas) - Starts Closed by Default
+  mobileAreasBtn.addEventListener('click', () => {
+    mobileAreasSubmenu.classList.toggle('active');
+    mobileAreasBtn.setAttribute('aria-expanded', mobileAreasSubmenu.classList.contains('active'));
+    mobileAreasBtn.querySelector('span').style.transform =
+      mobileAreasSubmenu.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
   });
 
   // Close menu when clicking any link
