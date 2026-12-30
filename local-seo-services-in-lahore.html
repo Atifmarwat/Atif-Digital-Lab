@@ -114,4 +114,19 @@ footer{border-top:1px solid rgba(148,163,184,.16);padding:34px 0 96px;color:var(
 
 <footer><div class="wrap">AUM Digitals — Local SEO services in Lahore, Pakistan · <a href="index.html">Home</a> · <a href="service-areas.html">Service Areas</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></div></footer>
 <div class="sticky-cta"><a href="#free-audit">🎁 Get a Free Local SEO Audit</a></div>
+<style>.aum-popup{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px}.aum-popup.show{display:flex}.aum-popup-box{background:#1F2833;color:#fff;border:1px solid #45A29E;border-radius:16px;padding:32px 28px;text-align:center;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5)}.aum-popup-box h3{color:#66FCF1;margin:0 0 10px;font-size:26px}.aum-popup-box p{margin:0;color:#d7dee6}</style>
+<div class="aum-popup" id="aumPopup" role="dialog" aria-live="polite"><div class="aum-popup-box"><h3>Thank You!</h3><p>Your message has been sent. We will reply soon.</p></div></div>
+<script>
+document.querySelectorAll('form[data-netlify="true"]').forEach(function(form){
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var btn=form.querySelector('button[type="submit"],input[type="submit"]');
+  var old=btn?btn.textContent:''; if(btn){btn.disabled=true;btn.textContent='Sending...';}
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
+  .then(function(){form.reset();var p=document.getElementById('aumPopup');p.classList.add('show');setTimeout(function(){p.classList.remove('show');},4000);})
+  .catch(function(){alert('Sorry, message could not be sent. Please email itsaumdigitals@gmail.com');})
+  .finally(function(){if(btn){btn.disabled=false;btn.textContent=old;}});
+ });
+});
+</script>
 </body></html>
