@@ -1076,6 +1076,7 @@
           <input type="hidden" name="_subject" value="New AUM Digitals website enquiry">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://aumdigitals.netlify.app/?sent=1#contact">
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-group">
             <label for="contactName">Full Name</label>
@@ -1264,48 +1265,10 @@
 </script>
 
 <script>
-  // Contact form -> FormSubmit (free) -> itsaumdigitals@gmail.com
-  (() => {
-    const form = document.getElementById('contactForm');
-    const status = document.getElementById('formStatus');
-    if (!form) return;
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const button = form.querySelector('button[type="submit"]');
-      const data = Object.fromEntries(new FormData(form).entries());
-      data._replyto = data.email;
-      button.disabled = true;
-      button.textContent = 'Sending...';
-      status.textContent = '';
-      try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 12000);
-        const res = await fetch('https://formsubmit.co/ajax/itsaumdigitals@gmail.com', {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-          body: JSON.stringify(data),
-          signal: controller.signal
-        }).finally(() => clearTimeout(timer));
-        const result = await res.json().catch(() => ({}));
-        if (String(result.success) === 'true') {
-          form.reset();
-          status.style.color = 'var(--accent-2)';
-          status.textContent = 'Thank you! Your message has been sent. We will reply soon.';
-        } else if (/activation/i.test(result.message || '')) {
-          status.style.color = 'var(--accent-2)';
-          status.textContent = 'Thank you! Your message has been received.';
-        } else {
-          throw new Error(result.message || 'Submission failed');
-        }
-      } catch (error) {
-        status.style.color = '#f87171';
-        status.textContent = 'Sending is taking longer than usual. Please try again, or email us at itsaumdigitals@gmail.com.';
-      } finally {
-        button.disabled = false;
-        button.textContent = 'Send Message';
-      }
-    });
-  })();
+  if (new URLSearchParams(location.search).get('sent') === '1') {
+    var s = document.getElementById('formStatus');
+    if (s) { s.style.color = 'var(--accent-2)'; s.textContent = 'Thank you! Your message has been sent. We will reply soon.'; }
+  }
 </script>
 <div class="mobile-cta"><a href="#contact">Get a Free Audit</a></div>
 <script>
